@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat App</title>
+
+    <link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="profile"  id="profile">
+                <div class="profile-avatar">P</div>
+
+                <div>
+                    <h3>Prince</h3>
+                    <span>Online</span>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    placeholder="Search users..."
+                >
+            </div>
+
+            <div class="users" id="userList">
+
+                
+
+            </div>
+
+        </aside>
+
+
+        <!-- CHAT SECTION -->
+        <main class="chat-section">
+
+            <!-- CHAT HEADER -->
+            <header class="chat-header" id="header">
+
+                <div class="avatar">A</div>
+
+                <div>
+                    <h3>Alex</h3>
+                    <span>Online</span>
+                </div>
+
+            </header>
+
+
+            <!-- MESSAGES -->
+            <div class="messages" id="messages">
+
+                
+            </div>
+
+
+            <!-- MESSAGE INPUT -->
+            <form class="message-form" id="messageForm">
+
+                <input 
+                    type="text"
+                    id="messageInput"
+                    placeholder="Type a message..."
+                >
+
+                <button type="submit">
+                    Send
+                </button>
+
+            </form>
+
+        </main>
+
+
+        <!-- RIGHT INFO PANEL -->
+        <aside class="info-panel" id="infodiv">
+
+            
+
+        </aside>
+
+    </div>
+
+</body>
+<script src="chat.js"></script>
+</html>
