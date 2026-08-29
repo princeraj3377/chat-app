@@ -1,35 +1,47 @@
 
 
-
-const socket = new WebSocket("ws://127.0.0.1:8000/ws");
-
-socket.onopen = function () {
-    console.log("✅ WebSocket connected");
-    socket.send(JSON.stringify({
-        receiver_id: 2,
-        content: "Hello from frontend"
-    }));
-};
-
-socket.onmessage = function (event) {
-    console.log("📩 Message received:", event.data);
-};
-
-socket.onerror = function (error) {
-    console.log("❌ WebSocket error:", error);
-};
-
-socket.onclose = function () {
-    console.log("🔴 WebSocket disconnected");
-};
-
-
 const token = localStorage.getItem("access_token");
 console.log("token", token);
 
 
 let selectedUserId = null;
 let currentUserId = null;
+
+let socket = null;
+function connectWebSocket(){
+    socket = new WebSocket(
+        `ws://127.0.0.1:8000/ws/${currentUserId}`
+    );
+    socket.onopen = function(){
+        console.log("socket is connect to user",currentUserId)
+    };
+
+    socket.onmessage = function(event){
+        const data = JSON.parse(event.data);
+        console.log("message is recived", data);
+
+
+        const message = document.getElementById("messages");
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("message","received");
+        messageDiv.innerHTML=`
+        <p>${data.content}</p>
+        <span>just now</span>
+        `
+
+        message.appendChild(messageDiv);
+    };
+
+    socket.onerror= function(error){
+        console.log("sending falid beacsues of error ");
+
+    };
+
+    socket.onclose = function(){
+        console.log("funcction is close ");
+    };
+    
+}
 const profile =document.getElementById("profile");
 async function getCurrentUser(){
     const rtm =  await fetch("http://127.0.0.1:8000/me",{
@@ -46,6 +58,8 @@ async function getCurrentUser(){
     const currentUser = await rtm.json();
     currentUserId = currentUser.id;
     console.log("me ",currentUserId);
+
+    connectWebSocket();
     profile.innerHTML=  `
         <div class="profile-avatar">${currentUser.username[0]}</div>
         <h3>${currentUser.username}</h3>
@@ -212,6 +226,15 @@ messageForm.addEventListener("submit" ,async function(event){
     console.log("Status:", response.status); 
     const data = await response.json(); 
     console.log("Backend response:", data);
+
+    if (socket && socket.readyState === WebSocket.OPEN) {
+
+        socket.send(JSON.stringify({
+            receiver_id: selectedUserId,
+            content: content
+        }));
+
+    }
     if(response.ok){
         const message = document.getElementById("messages");
         const messageDiv = document.createElement("div");

@@ -59,6 +59,7 @@ async def websocket_endpoint(websocket: WebSocket, user_id: int):
     await manager.connect(user_id, websocket)
 
     print(f"User {user_id} connected")
+    db = next(get_db())
 
     try:
         while True:
@@ -74,6 +75,17 @@ async def websocket_endpoint(websocket: WebSocket, user_id: int):
             print("Receiver ID:", receiver_id)
             print("Content:", content)
 
+
+            new_message = models.Message(
+                sender_id =user_id,
+                receiver_id= receiver_id,
+                content =content
+            )
+
+            db.add(new_message)
+            db.commit()
+            db.refresh(new_message)
+
             await manager.send_personal_message(
                 receiver_id,
                 json.dumps({
@@ -85,6 +97,10 @@ async def websocket_endpoint(websocket: WebSocket, user_id: int):
     except WebSocketDisconnect:
         manager.disconnect(user_id)
         print(f"User {user_id} disconnected")
+
+
+    finally:
+        db.close()
 
 
 
